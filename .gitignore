@@ -72,3 +72,6 @@ assets/sample_sms.txt
 
 # Python build/package output
 *.spec
+
+# Compiled Windows installer output
+installer_output/

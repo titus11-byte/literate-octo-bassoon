@@ -1,57 +1,80 @@
 ﻿# M-PESA Analytics Pro
 
-A personal M-PESA transaction management and financial analytics application.
+A Windows desktop application for managing, reviewing and analysing personal M-PESA transaction records.
 
-## Features
+## Windows Desktop Release — 1.0.0
 
-- Import and classify M-PESA transaction messages.
+The current distributable release is the Windows desktop application, built with Python and Tkinter and packaged as a standalone Windows installer.
+
+### Desktop features
+
+- Manage and review M-PESA transaction records.
+- Classify transaction types, including received, sent, withdrawal, deposit, Paybill and Buy Goods.
 - View transaction history and financial summaries.
-- Analyse received, sent, withdrawn and deposited amounts.
 - Filter and sort transactions.
+- Analyse cash flow and transaction activity.
 - View financial insights and charts.
-- Export reports to PDF and Excel.
-- Maintain local backups and transaction audit history.
-- Register and authenticate cloud accounts.
-- Synchronise supported transactions with Supabase.
-- Windows Hello authentication where supported.
+- Export financial reports to PDF and Excel.
+- Maintain local database backups and backup history.
+- Review transaction audit history.
+- Create a local database automatically on first launch.
 
-## Architecture
+## Installation
 
-- Desktop application: Python and Tkinter.
-- API: FastAPI.
-- Authentication and cloud services: Supabase.
-- Local storage: SQLite.
-- Windows authentication helper: .NET.
+1. Open the repository's GitHub Releases page.
+2. Download `M-PESA-Analytics-Pro-Setup-1.0.0.exe` from the 1.0.0 release assets.
+3. Run the installer and follow the installation instructions.
+4. Launch M-PESA Analytics Pro from the Start Menu or desktop shortcut.
 
-## Requirements
+The installer is intended for compatible Windows 10 and Windows 11 PCs.
 
-- Windows 10 or Windows 11.
-- Python 3.11 or later (a compatible tested version is recommended).
-- Internet connection for cloud authentication and synchronisation.
-- .NET Desktop Runtime for the Windows Hello helper, where required.
+## Data storage and privacy
 
-## Local setup
+- Transaction records are stored in a local SQLite database.
+- The application creates its database in the current user's local application-data directory when installed.
+- Personal transaction databases, backups and exported reports are not included in the public source repository or installer.
+- Keep your transaction records and backups private.
+- Never commit environment files, API secrets, signing keys or personal financial data.
+
+## Technology
+
+- Python
+- Tkinter
+- SQLite
+- Matplotlib
+- ReportLab
+- OpenPyXL
+- FastAPI and Supabase components in the wider project
+
+## Development setup
+
+For developers wishing to work on the source code:
 
 1. Clone this repository.
 2. Create a Python virtual environment.
-3. Install the dependencies listed in `requirements.txt`.
-4. Copy `.env.example` to `.env`.
-5. Configure your own Supabase project credentials.
-6. Initialise your local database using the application's database setup.
-7. Start the desktop application.
+3. Install the dependencies listed in `requirements.txt`, where applicable.
+4. Configure local environment variables using `.env.example` if working on the API or cloud components.
+5. Run the desktop source from the project directory.
 
-## Security and privacy
+Do not use real personal transaction data when developing or demonstrating the application.
 
-Transaction databases, backups, environment files, signing keys and personal exports must remain private.
+## Development roadmap
 
-Each cloud account must access only its own records. Supabase Row Level Security (RLS) must remain enabled and correctly configured.
+The following wider-project components are not represented as completed production features in this Windows desktop release:
 
-Never publish a Supabase service-role key or personal transaction data.
+- Production cloud API deployment and verified end-to-end synchronisation.
+- Completed Android application and distributable APK.
+- Integrated biometric authentication across supported Windows and Android devices.
+- Full cross-device account and data synchronisation.
 
-## Project status
-
-This project is under active development. Windows packaging, Android packaging and production cloud deployment must be completed and verified before being described as production-ready.
+These components remain under development and require their own implementation and verification.
 
 ## Repository
 
-https://github.com/titus11-byte/literate-octo-bassoon
+https://github.com/titus11-byte/literate-octo-bass
+
+## Release
+
+Version: 1.0.0
+Platform: Windows desktop
+Installer: M-PESA-Analytics-Pro-Setup-1.0.0.exe

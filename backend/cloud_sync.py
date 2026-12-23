@@ -9,7 +9,7 @@ from pathlib import Path
 DB = Path(__file__).resolve().parent.parent / "database" / "mpesa.db"
 
 def api(method, endpoint, token=None, data=None):
-    base = os.getenv("MPESA_API_URL", "http://127.0.0.1:8000").rstrip("/")
+    base = os.getenv("MPESA_API_URL", "http://127.0.0.1:8010").rstrip("/")
     headers = {"Content-Type": "application/json"}
     if token:
         headers["Authorization"] = "Bearer " + token

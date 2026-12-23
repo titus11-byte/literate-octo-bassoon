@@ -1,4 +1,4 @@
-
+﻿
 import sys
 from pathlib import Path
 
@@ -39,7 +39,11 @@ from reportlab.platypus import (
 )
 
 
-ROOT = Path(__file__).resolve().parent.parent
+if getattr(sys, "frozen", False):
+    ROOT = Path.home() / "AppData" / "Local" / "M-PESA Analytics Pro"
+else:
+    ROOT = PROJECT_ROOT
+
 DB = ROOT / "database" / "mpesa.db"
 EAT = timezone(timedelta(hours=3))
 
@@ -89,8 +93,39 @@ def local_time(sms_date, created_at):
     except (ValueError, TypeError):
         return str(value)
 
+def initialize_database():
+    DB.parent.mkdir(parents=True, exist_ok=True)
+    with sqlite3.connect(DB) as connection:
+        connection.executescript("""
+            CREATE TABLE IF NOT EXISTS transactions (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                transaction_code TEXT,
+                amount REAL,
+                phone_number TEXT,
+                recipient TEXT,
+                transaction_date TEXT,
+                message TEXT NOT NULL,
+                message_hash TEXT UNIQUE NOT NULL,
+                created_at TEXT NOT NULL,
+                transaction_type TEXT,
+                transaction_cost REAL,
+                account_balance REAL
+            );
+
+            CREATE TABLE IF NOT EXISTS transaction_audit (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                transaction_id INTEGER NOT NULL,
+                action TEXT NOT NULL,
+                changed_at TEXT NOT NULL,
+                old_data TEXT,
+                new_data TEXT
+            );
+        """)
+        connection.commit()
+
 class MpesaApp:
     def __init__(self, root):
+        initialize_database()
         self.root = root
         self.root.title("M-PESA PERSONAL ANALYTICS")
         self.root.geometry("1250x760")
@@ -1259,9 +1294,9 @@ class MpesaApp:
         legend = tk.Frame(window, bg="#f3f6fb")
         legend.pack()
 
-        tk.Label(legend, text="■ Received", fg="#087f5b",
+        tk.Label(legend, text="â–  Received", fg="#087f5b",
                  bg="#f3f6fb", font=("Segoe UI", 10, "bold")).pack(side="left", padx=15)
-        tk.Label(legend, text="■ Spent", fg="#c2410c",
+        tk.Label(legend, text="â–  Spent", fg="#c2410c",
                  bg="#f3f6fb", font=("Segoe UI", 10, "bold")).pack(side="left", padx=15)
 
         canvas = tk.Canvas(
