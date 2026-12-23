@@ -71,10 +71,11 @@ These components remain under development and require their own implementation a
 
 ## Repository
 
-https://github.com/titus11-byte/literate-octo-bass
+https://github.com/titus11-byte/literate-octo-bassoon
 
 ## Release
 
 Version: 1.0.0
 Platform: Windows desktop
 Installer: M-PESA-Analytics-Pro-Setup-1.0.0.exe
+
