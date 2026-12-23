@@ -1,0 +1,74 @@
+﻿# Secrets and environment configuration
+.env*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+key.properties
+
+# Python environments and generated files
+.venv/
+.venv-api/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+htmlcov/
+
+# Private databases and backups
+*.db
+*.sqlite
+*.sqlite3
+*.db-*
+*.bak
+*.backup
+**/backups/
+security_backups/
+
+# Archives pending review
+*.zip
+
+# Personal exports and generated reports
+exports/*
+!exports/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Build outputs and logs
+build/
+dist/
+*.log
+
+# Android local configuration and signing files
+local.properties
+*.jks
+*.keystore
+
+# Operating system and IDE files
+Thumbs.db
+.DS_Store
+.idea/
+.vscode/
+
+# Exclude sample transaction messages until reviewed
+assets/sample_sms.txt
+
+# .NET generated files
+**/bin/
+**/obj/
+.vs/
+
+# Historical source backups
+*_before*
+*_backup*
+*backup*.py
+
+# Python build/package output
+*.spec
